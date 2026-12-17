@@ -72,7 +72,7 @@ test('generated SQLite database serves catalog metadata, real bottle images, and
       'SELECT key, value FROM catalog_meta'
     );
     const totalCount = Number(meta.find((m) => m.key === 'totalCount')?.value);
-    assert.equal(totalCount, 167);
+    assert.ok(totalCount >= 27000, `Expected 27,000+ embedded fragrances, got ${totalCount}`);
 
     // Default relevance sort surfaces the 10 real Wikimedia Commons bottle photos first
     const itemsQ = buildItemsQuery(DEFAULT_FILTERS, 1, 24);

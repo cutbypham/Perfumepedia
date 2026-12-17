@@ -134,12 +134,12 @@ export function buildWhereClause(
     const escaped = `%${escapeLikePattern(inc)}%`;
     if (filters.noteLayer !== 'any') {
       clauses.push(
-        "EXISTS (SELECT 1 FROM perfume_notes pn WHERE pn.perfume_pk = p.pk AND pn.layer = ? AND (pn.note_norm = ? OR pn.note_norm LIKE ? ESCAPE '\\'))"
+        "p.pk IN (SELECT pn.perfume_pk FROM perfume_notes pn WHERE pn.layer = ? AND pn.note_norm IN (SELECT mf.value_norm FROM meta_facets mf WHERE mf.facet_type = 'note' AND (mf.value_norm = ? OR mf.value_norm LIKE ? ESCAPE '\\')))"
       );
       params.push(filters.noteLayer, inc, escaped);
     } else {
       clauses.push(
-        "EXISTS (SELECT 1 FROM perfume_notes pn WHERE pn.perfume_pk = p.pk AND (pn.note_norm = ? OR pn.note_norm LIKE ? ESCAPE '\\'))"
+        "p.pk IN (SELECT pn.perfume_pk FROM perfume_notes pn WHERE pn.note_norm IN (SELECT mf.value_norm FROM meta_facets mf WHERE mf.facet_type = 'note' AND (mf.value_norm = ? OR mf.value_norm LIKE ? ESCAPE '\\')))"
       );
       params.push(inc, escaped);
     }
@@ -149,12 +149,12 @@ export function buildWhereClause(
     const escaped = `%${escapeLikePattern(exc)}%`;
     if (filters.noteLayer !== 'any') {
       clauses.push(
-        "NOT EXISTS (SELECT 1 FROM perfume_notes pn WHERE pn.perfume_pk = p.pk AND pn.layer = ? AND (pn.note_norm = ? OR pn.note_norm LIKE ? ESCAPE '\\'))"
+        "p.pk NOT IN (SELECT pn.perfume_pk FROM perfume_notes pn WHERE pn.layer = ? AND pn.note_norm IN (SELECT mf.value_norm FROM meta_facets mf WHERE mf.facet_type = 'note' AND (mf.value_norm = ? OR mf.value_norm LIKE ? ESCAPE '\\')))"
       );
       params.push(filters.noteLayer, exc, escaped);
     } else {
       clauses.push(
-        "NOT EXISTS (SELECT 1 FROM perfume_notes pn WHERE pn.perfume_pk = p.pk AND (pn.note_norm = ? OR pn.note_norm LIKE ? ESCAPE '\\'))"
+        "p.pk NOT IN (SELECT pn.perfume_pk FROM perfume_notes pn WHERE pn.note_norm IN (SELECT mf.value_norm FROM meta_facets mf WHERE mf.facet_type = 'note' AND (mf.value_norm = ? OR mf.value_norm LIKE ? ESCAPE '\\')))"
       );
       params.push(exc, escaped);
     }
@@ -198,7 +198,7 @@ export function buildWhereClause(
     const accordNorms = filters.accords.map(normalizeSqlText).filter(Boolean);
     for (const accord of accordNorms) {
       clauses.push(
-        'EXISTS (SELECT 1 FROM perfume_accords pa WHERE pa.perfume_pk = p.pk AND pa.accord_norm = ?)'
+        'p.pk IN (SELECT pa.perfume_pk FROM perfume_accords pa WHERE pa.accord_norm = ?)'
       );
       params.push(accord);
     }
@@ -209,7 +209,7 @@ export function buildWhereClause(
     if (perfumerNorm) {
       const escaped = `%${escapeLikePattern(perfumerNorm)}%`;
       clauses.push(
-        "EXISTS (SELECT 1 FROM perfume_perfumers pp WHERE pp.perfume_pk = p.pk AND (pp.perfumer_norm = ? OR pp.perfumer_norm LIKE ? ESCAPE '\\'))"
+        "p.pk IN (SELECT pp.perfume_pk FROM perfume_perfumers pp WHERE pp.perfumer_norm IN (SELECT mf.value_norm FROM meta_facets mf WHERE mf.facet_type = 'perfumer' AND (mf.value_norm = ? OR mf.value_norm LIKE ? ESCAPE '\\')))"
       );
       params.push(perfumerNorm, escaped);
     }

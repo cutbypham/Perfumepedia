@@ -82,7 +82,7 @@ export function FilterSidebar({
     const list = q
       ? facets.brands.filter((b) => b.value.toLowerCase().includes(q))
       : facets.brands;
-    return showAllBrands || q ? list : list.slice(0, 8);
+    return q ? list.slice(0, 60) : showAllBrands ? list.slice(0, 120) : list.slice(0, 8);
   }, [facets.brands, brandSearch, showAllBrands]);
 
   const visibleAccords = useMemo(() => {
