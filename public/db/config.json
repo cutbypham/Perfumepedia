@@ -1,0 +1,9 @@
+{
+  "serverMode": "chunked",
+  "requestChunkSize": 4096,
+  "databaseLengthBytes": 532480,
+  "serverChunkSize": 10485760,
+  "urlPrefix": "perfumes.sqlite3.",
+  "suffixLength": 3,
+  "cacheBust": "1797488682983"
+}

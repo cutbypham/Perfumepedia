@@ -1,0 +1,6 @@
+{
+  "name": "Sillage",
+  "description": "A fast, static fragrance encyclopedia and olfactory index for exploring perfumes by note pyramid, accord, perfumer, and house.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
